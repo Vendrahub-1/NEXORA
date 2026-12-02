@@ -1,0 +1,2 @@
+import { StorePage, EmptyState } from "@/app/components/store-page";
+export default function ReturnsPage(){return <StorePage title="Returns & refunds" description="A clear policy will be published before checkout becomes available."><EmptyState title="Returns are not available yet">No orders or refund provider are connected. Return eligibility and timelines have not been verified, so no promises are made here.</EmptyState></StorePage>}

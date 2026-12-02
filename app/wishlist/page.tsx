@@ -1,0 +1,2 @@
+import { StorePage, EmptyState } from "@/app/components/store-page";
+export default function WishlistPage(){return <StorePage title="Your wishlist" description="Saved products will appear here when customer accounts and the verified catalogue are available."><EmptyState title="Your wishlist is empty">Sign-in and wishlist saving are not connected yet. We do not store account or wishlist data in this preview.</EmptyState></StorePage>}

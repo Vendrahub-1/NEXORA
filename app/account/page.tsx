@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { StorePage, EmptyState } from "@/app/components/store-page";
+export default function AccountPage(){return <StorePage title="Your account" description="Account tools are being prepared."><EmptyState title="Account access is not available">Registration, login, password recovery, and profile storage are not connected yet. Do not enter credentials on this preview.</EmptyState><div className="action-links"><Link href="/login">Login information</Link><Link href="/register">Create account information</Link><Link href="/forgot-password">Password recovery information</Link></div></StorePage>}

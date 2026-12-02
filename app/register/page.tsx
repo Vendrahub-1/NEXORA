@@ -1,0 +1,2 @@
+import { StorePage, EmptyState } from "@/app/components/store-page";
+export default function RegisterPage(){return <StorePage title="Create an account" description="Account registration will be enabled after authentication and privacy controls are implemented."><EmptyState title="Registration is not available">This page does not collect personal information. Please check back when secure account services are ready.</EmptyState></StorePage>}

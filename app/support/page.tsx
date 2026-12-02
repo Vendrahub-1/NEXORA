@@ -1,0 +1,2 @@
+import { StorePage, EmptyState } from "@/app/components/store-page";
+export default function SupportPage(){return <StorePage title="Customer support" description="Support requests will be handled through a verified support channel once configured."><EmptyState title="Support portal is not connected">Please do not submit personal, order, or payment information through this preview.</EmptyState></StorePage>}

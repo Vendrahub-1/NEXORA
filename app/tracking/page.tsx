@@ -1,0 +1,2 @@
+import { StorePage, EmptyState } from "@/app/components/store-page";
+export default function TrackingPage(){return <StorePage title="Track an order" description="Shipment tracking will use verified supplier and carrier events when available."><EmptyState title="Tracking is not available">There are no live orders or tracking connections. We will not display invented tracking numbers or delivery estimates.</EmptyState></StorePage>}
