@@ -1,0 +1,30 @@
+-- CreateEnum
+CREATE TYPE "Role" AS ENUM ('CUSTOMER', 'ADMIN');
+
+ALTER TABLE "User" ADD COLUMN "role" "Role" NOT NULL DEFAULT 'CUSTOMER';
+
+CREATE TABLE "CustomerProfile" (
+  "id" TEXT NOT NULL,
+  "userId" TEXT NOT NULL,
+  "displayName" TEXT,
+  "phone" TEXT,
+  "locale" TEXT NOT NULL DEFAULT 'en',
+  "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  "updatedAt" TIMESTAMP(3) NOT NULL,
+  CONSTRAINT "CustomerProfile_pkey" PRIMARY KEY ("id")
+);
+
+ALTER TABLE "User"
+  ADD COLUMN IF NOT EXISTS "name" TEXT,
+  ADD COLUMN IF NOT EXISTS "email" TEXT,
+  ADD COLUMN IF NOT EXISTS "emailVerified" TIMESTAMP(3),
+  ADD COLUMN IF NOT EXISTS "image" TEXT,
+  ADD COLUMN IF NOT EXISTS "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  ADD COLUMN IF NOT EXISTS "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP;
+
+CREATE UNIQUE INDEX IF NOT EXISTS "User_email_key" ON "User"("email");
+CREATE UNIQUE INDEX "CustomerProfile_userId_key" ON "CustomerProfile"("userId");
+
+ALTER TABLE "CustomerProfile"
+  ADD CONSTRAINT "CustomerProfile_userId_fkey"
+  FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
